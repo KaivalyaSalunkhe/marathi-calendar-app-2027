@@ -36,7 +36,7 @@ export default function Month({ m }) {
         <div key={w + "-" + c} className={"kc r" + w + (w === 0 || hol ? " red" : "") + (today ? " today" : "")} onClick={() => setSel({ d, w, e })}>
           {e && IC[e.k] && <span className="ic">{IC[e.k]}</span>}
           {f && <Fi f={f} />}
-          <div className="tl"><span className="mn">{PAN[m][d].split(" ")[0]} </span>{PAN[m][d].split(" ").slice(1).join(" ")}</div>
+          <div className="tl"><span className="mn">{(PAN[m][d] || "").split(" ")[0]} </span>{(PAN[m][d] || "").split(" ").slice(1).join(" ")}</div>
           <div className="et" style={hol ? { color: "var(--sun)" } : null}>{e ? txt(e) : ""}</div>
           <div className="kd">{dig(d)}</div>
         </div>
