@@ -1,0 +1,3 @@
+Optional: put your own licensed festival images here, named by key, e.g.
+ganesh.png diwali.png holi.png saraswati.png gudi.png ram.png krishna.png rakhi.png ...
+(keys are listed in src/festivals.js). If a file is missing, an emoji is shown instead.

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">मराठी कॅलेंडर 2027</string>
+    <string name="title_activity_main">मराठी कॅलेंडर 2027</string>
+    <string name="package_name">com.marathicalendar.kalnirnay2027</string>
+    <string name="custom_url_scheme">com.marathicalendar.kalnirnay2027</string>
+</resources>
