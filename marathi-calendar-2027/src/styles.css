@@ -133,3 +133,11 @@ main{padding:8px}
 .page h1{font-size:24px}
 }
 .t td:first-child{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tiles a{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none}
+.tiles a span{font-size:22px}
+@media(max-width:900px){
+.tiles{grid-template-columns:1fr 1fr}
+.links{flex-wrap:wrap;overflow:visible}
+.links a{padding:3px 8px;font-size:13px}
+}
