@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MN, META, WD, RAW, IC, dig } from "./data.js";
 import { MUHURAT, FAQ } from "./extra.js";
-import { tl } from "./tithi.js";
+import { tl, LUN } from "./tithi.js";
 
 const rows = (kinds) => RAW.reduce((a, r, mi) => a.concat(r.filter((e) => kinds.includes(e.k)).map((e) => ({ ...e, mi }))), []);
 const wd = (mi, d) => WD[new Date(2027, mi, d).getDay()] + "वार";
@@ -69,6 +69,35 @@ export function Faq() {
     <div className="page">
       <h2>वारंवार विचारले जाणारे प्रश्न</h2>
       {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  );
+}
+
+const GEN = new RegExp("^(" + LUN.join("|") + ") (अमावास्या|पौर्णिमा)$");
+
+export function Tithis({ title, word, kind, note }) {
+  const items = [];
+  RAW.forEach((r, mi) => {
+    const days = new Date(2027, mi + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const lab = tl(mi, d), e = r.find((x) => x.d === d);
+      if (lab.includes(word) || (e && e.k === kind)) items.push({ mi, d, lab, e });
+    }
+  });
+  const icon = kind === "a" ? "●" : "○";
+  return (
+    <div className="page">
+      <h1>{title} ({dig(items.length)})</h1>{note && <p>{note}</p>}
+      <Table head={["तारीख", "वार", "तिथी", "विशेष"]}>
+        {items.map(({ mi, d, lab, e }) => (
+          <tr key={mi + "-" + d}>
+            <td>{dig(d)} {MN[mi]}</td>
+            <td>{wd(mi, d)}</td>
+            <td>{icon} {lab}</td>
+            <td>{e ? e.t.split(", ").filter((p) => !GEN.test(p)).join(", ") : ""}</td>
+          </tr>
+        ))}
+      </Table>
     </div>
   );
 }
